@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viewer Dokumen | E-Portofolio PPL Ainur Rofiq</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+  <header class="site-header" aria-label="Navigasi utama">
+    <a class="brand" href="index.html#home" aria-label="Kembali ke beranda">
+      <img class="brand-mark" src="assets/logo-lambang-warna.png" alt="Logo E-Portofolio PPL">
+      <span class="brand-text">E-Portofolio</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Menu">
+      <a href="index.html#home">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a class="is-active" href="artefak.html">Artefak</a>
+      <a href="analisis.html">Analisis</a>
+      <a href="refleksi.html">Refleksi</a>
+      <a href="model-guru.html">Model Guru</a>
+      <a href="filosofi-mengajar.html">Filosofi</a>
+    </nav>
+  </header>
+
+  <main class="page-shell document-viewer-page">
+    <section class="document-viewer" aria-labelledby="document-title">
+      <p class="eyebrow">Viewer Dokumen</p>
+      <h1 id="document-title">Dokumen Artefak Pembelajaran</h1>
+      <p class="hero-description" id="document-description">
+        Halaman ini menjadi tempat pratinjau dokumen. File asli dapat ditautkan di sini setelah dokumen final tersedia.
+      </p>
+
+      <div class="document-preview" aria-label="Pratinjau dokumen">
+        <span id="document-type">Dokumen</span>
+        <strong id="document-name">Artefak Pembelajaran</strong>
+        <p id="document-note">
+          Konten dokumen belum diunggah. Tautan ini sudah aktif dan siap diarahkan ke PDF, Google Drive,
+          atau file dokumen asli.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <a class="button primary" href="artefak.html">Kembali ke Artefak</a>
+        <a class="button ghost" href="index.html#home">Beranda</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const documentLabels = {
+      "siklus-1-rpp-modul-ajar": "Siklus 1 - RPP/Modul Ajar",
+      "siklus-1-media-pembelajaran": "Siklus 1 - Media Pembelajaran",
+      "siklus-1-hasil-kerja-siswa": "Siklus 1 - Hasil Kerja Siswa",
+      "siklus-1-dokumentasi": "Siklus 1 - Dokumentasi",
+      "siklus-1-penilaian-gp-dpl": "Siklus 1 - Penilaian GP dan DPL",
+      "siklus-2-rpp-modul-ajar": "Siklus 2 - RPP/Modul Ajar",
+      "siklus-2-media-pembelajaran": "Siklus 2 - Media Pembelajaran",
+      "siklus-2-hasil-kerja-siswa": "Siklus 2 - Hasil Kerja Siswa",
+      "siklus-2-dokumentasi": "Siklus 2 - Dokumentasi",
+      "siklus-2-penilaian-gp-dpl": "Siklus 2 - Penilaian GP dan DPL",
+      "siklus-3-rpp-modul-ajar": "Siklus 3 - RPP/Modul Ajar",
+      "siklus-3-media-pembelajaran": "Siklus 3 - Media Pembelajaran",
+      "siklus-3-hasil-kerja-siswa": "Siklus 3 - Hasil Kerja Siswa",
+      "siklus-3-dokumentasi": "Siklus 3 - Dokumentasi",
+      "siklus-3-penilaian-gp-dpl": "Siklus 3 - Penilaian GP dan DPL",
+      "lampiran-7": "Lampiran 7",
+      "lampiran-8": "Lampiran 8"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const docKey = params.get("doc");
+    const label = documentLabels[docKey] || "Artefak Pembelajaran";
+
+    document.title = `${label} | Viewer Dokumen`;
+    document.querySelector("#document-title").textContent = label;
+    document.querySelector("#document-name").textContent = label;
+  </script>
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Kembali ke atas">Atas</button>
+  <script src="script.js"></script>
+</body>
+</html>
